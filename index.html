@@ -92,6 +92,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:16px 0;font-size:16px}dt{opacity:.75}dd{margin:0;font-weight:700;text-align:right}
 #panel button{width:100%}#undo{margin-top:8px}
 #why{font-size:15px;margin-bottom:16px}
+#panel{max-height:calc(100% - 132px);overflow:auto}
+#tabs{display:flex;gap:4px;margin:12px 0 14px;background:var(--line);border-radius:10px;padding:4px}
+#panel #tabs button{flex:1;width:auto;padding:0 6px;font-size:16px;background:none}#panel #tabs button[aria-pressed=true]{background:var(--card)}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+#panel .r button{width:auto;padding:0 12px;font-size:15px}.r strong,.r em{display:block;line-height:1.3}
+#tMore em{font-style:normal;font-size:15px;font-weight:700;color:var(--c)}
+#tMore h4{margin:16px 0 2px;font-size:17px}.r.c{font-size:15px}.r.c span+span{opacity:.75;white-space:nowrap}
+.a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}.a p{grid-column:1/-1;font-size:15px;line-height:1.4}
+[hidden]{display:none!important}.item small{grid-column:1/-1;font-size:15px;font-weight:400;opacity:.8}
 #clock{position:absolute;z-index:3;left:0;right:0;bottom:0;background:var(--main);color:var(--onmain);padding:14px max(5vw,16px);display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:center}
 #clock label{font-size:15px}#clock output{font:800 30px/1 "Sofia Sans Condensed",sans-serif;font-variant-numeric:tabular-nums;display:block}
 input[type=range]{width:100%;height:44px;accent-color:light-dark(#f3c033,#0d3239);background:none}
@@ -113,26 +122,26 @@ input[type=range]{width:100%;height:44px;accent-color:light-dark(#f3c033,#0d3239
 @media(max-width:899px){
 #hero{height:auto;overflow:visible;display:flex;flex-direction:column}
 #stage{position:relative;inset:auto;height:430px;overflow:hidden;order:1}#top{position:static;padding:20px max(5vw,16px) 0;max-width:none}
-#view{position:static;order:2;padding:0 max(5vw,16px) 14px}#clock{position:static;order:3}#panel{position:static;order:4;width:auto;border-radius:0;padding:22px max(5vw,16px);border-bottom:1px solid var(--line)}
+#view{position:static;order:2;padding:0 max(5vw,16px) 14px}#clock{position:static;order:3}#panel{max-height:none;position:static;order:4;width:auto;border-radius:0;padding:22px max(5vw,16px);border-bottom:1px solid var(--line)}
 .pin,.pin[aria-pressed=true]{padding:0;justify-content:center;width:44px;background:none;box-shadow:none}.pin i{margin:0;width:26px;height:26px;border:5px solid var(--card);box-shadow:0 0 0 1px #0005}.pin[aria-pressed=true] i{width:36px;height:36px;border-color:var(--ink)}.pin em{display:none}
 .two,#sticker{grid-template-columns:minmax(0,1fr)}.tag{max-width:280px}}
 .pin em{font-style:normal}
 </style></head><body>
 <section id="hero">
-<div id="top"><h1>Карта на маслата</h1><p>Завърти трактора и избери точка. Виждаш кое масло, колко и кога.</p></div>
+<div id="top"><h1>Карта на маслата</h1><p>Завърти трактора и избери точка. Виждаш маслото, частите за смяна и кои добавки имат смисъл.</p></div>
 <div id="stage"><div id="load">Зареждам трактора…</div></div>
 <div id="view"><button class="quiet" id="xray" aria-pressed="false">Виж вътре</button><button class="quiet" id="home">Целият трактор</button></div>
-<aside id="panel" aria-live="polite"><h3 id="name"></h3><p id="state"></p><dl id="facts"></dl><p id="why"></p><button class="main" id="done">Отбележи смяна днес</button><button class="quiet" id="undo" hidden>Върни последната</button></aside>
+<aside id="panel" aria-live="polite"><h3 id="name"></h3><div id="tabs" role="group" aria-label="Какво да видиш"><button data-t="oil">Масло</button><button data-t="parts">Части</button><button data-t="adds">Добавки</button></div><div id="tOil"><p id="state"></p><dl id="facts"></dl><p id="why"></p><button class="main" id="done">Отбележи смяна днес</button></div><div id="tMore"></div><button class="quiet" id="undo" hidden>Върни последната</button></aside>
 <div id="clock"><label for="hours">Моточасове<output id="h" for="hours"></output></label><input id="hours" type="range" min="1240" max="2600" step="10" value="1240"></div>
 </section>
 <section class="band" id="plan"><div class="in two">
-<div><h2>Какво идва на този трактор</h2><p class="lead">Мърдай моточасовете горе и сроковете се сменят. Избери ред и тракторът се завърта към мястото.</p><div id="list"></div></div>
-<div><h2>За поръчка</h2><p class="lead">Нужно за следващите 250 моточаса, заедно с просроченото.</p><ul id="order"></ul></div>
+<div><h2>Какво идва на този трактор</h2><p class="lead">Най-близкото за всяка точка, масло или част. Мърдай моточасовете горе и сроковете се сменят.</p><div id="list"></div></div>
+<div><h2>За поръчка</h2><p class="lead">Масла и части за следващите 250 моточаса, заедно с просроченото.</p><ul id="order"></ul></div>
 </div></section>
 <section class="band"><div class="in" id="sticker">
-<div class="tag"><b>Трактор 01</b><div id="qr"></div><small>Демо стикер. При сканиране показва само името на машината.</small></div>
-<div><h2>Стикер на машината, карта в телефона</h2><p class="lead">Трактористът сканира, вижда кое масло влиза и отбелязва смяната. Собственикът вижда всички машини и знае какво да поръча.</p>
-<p class="note">Примерен трактор, около 100 к.с. Маслата, литрите и сроковете са примерни. За истинска машина се взимат от нейното ръководство и се проверяват от специалист.</p></div>
+<div class="tag"><b>Трактор 01</b><div id="qr"></div><small>Демо стикер. Сканирай го и картата се отваря в телефона.</small></div>
+<div><h2>Стикер на машината, карта в телефона</h2><p class="lead">Трактористът сканира, вижда маслото и частите и отбелязва смяната. Собственикът вижда всички машини и знае какво да поръча.</p>
+<p class="note">Примерен трактор, около 100 к.с. Маслата, частите, литрите и сроковете са примерни. За истинска машина се взимат от нейното ръководство. За добавките важи същото: първо ръководството, после рекламата.</p></div>
 </div></section>
 <script>/**
  * @license
@@ -1199,13 +1208,24 @@ const P=[
 {id:'hubs',name:'Предни главини',oil:'UTTO 10W-30',qty:2.4,unit:'л',every:1000,last:1000,why:'По 1,2 л на колело. Малко масло, голям товар.',pin:[1.35,.66,1.1],cam:[2.6,1.3,4.2],path:[[1.35,.86,1],[1.55,.66,1],[1.35,.46,1],[1.15,.66,1]]},
 {id:'cool',name:'Охлаждане',oil:'Антифриз до −37 °C',qty:19,unit:'л',every:2000,last:0,why:'Старият антифриз спира да пази от ръжда и двигателят прегрява.',pin:[2.12,1.5,-.2],cam:[4.6,2.2,2],path:[[2,1.4,.25],[2,.9,.2],[1.6,.95,-.25],[1,1.2,-.3],[1.5,1.45,-.2]]},
 {id:'grease',name:'Гресьорки отзад',oil:'Литиева грес NLGI 2',qty:.4,unit:'кг',every:50,last:1230,why:'Свежата грес изтласква праха и водата от шарнирите.',pin:[-2,.85,.35],cam:[-4.4,1.9,2.8],path:[[-1.75,1.25,.35],[-2.2,1,.35],[-2.3,.6,.35],[-1.75,.62,.35]]}];
-const KEY='oilmap-v1';let S={h:1240,last:Object.fromEntries(P.map(p=>[p.id,p.last])),sel:'trans',undo:null};
-try{const o=JSON.parse(localStorage[KEY]);if(o&&P.every(p=>o.last[p.id]>=0))S=o}catch{}
+// parts: [name, every, last]; checks: [what, when]; adds: [name, verdict, why]. verdict: n = not needed, w = when needed, m = only by the manual
+const X={
+engine:{parts:[['Маслен филтър',500,800],['Горивен филтър',500,800],['Въздушен филтър',1000,1000]],checks:[['Ниво на маслото','всеки ден'],['Вода в горивния филтър','на 50 ч'],['Опъване на ремъка','на 250 ч']],adds:[['Добавка в моторното масло','n','Доброто масло вече има пакет добавки. Допълнителна може да развали баланса.'],['Зимна добавка за дизел','w','При студ, ако в резервоара е останало лятно гориво. Първият избор е зимен дизел.'],['Почистване на дюзи','m','Част от производителите не допускат добавки в горивото.']]},
+trans:{parts:[['Хидравличен филтър',500,1000],['Филтър на скоростите',1000,200]],checks:[['Ниво на маслото','на 50 ч'],['Маркучи и бързи връзки','на 50 ч'],['Дихател','на 500 ч']],adds:[['Добавка за мокри спирачки','m','Срещу скърцане. UTTO маслото обикновено вече я съдържа.'],['Препарат против течове','w','Печели малко време. Уплътнението пак се сменя.']]},
+front:{parts:[['Уплътнения на пробките',1000,1000]],checks:[['Течове по семерингите','на 50 ч'],['Мътно масло, влязла вода','при смяна']],adds:[['Добавка за блокаж с дискове','m','Само ако мостът е с такъв блокаж и маслото не е за него.']]},
+hubs:{parts:[['Уплътнения на пробките',1000,1000]],checks:[['Ниво на маслото','на 250 ч'],['Луфт в главината','на 500 ч']],adds:[['Добавка за зъбни предавки','n','Правилното масло вече носи товара.']]},
+cool:{parts:[['Капачка на радиатора',2000,0],['Термостат',4000,0]],checks:[['Прах по радиатора','на 50 ч'],['Маркучи и скоби','на 500 ч']],adds:[['Инхибитор за антифриз','m','Някои дизели го изискват. Количеството се мери с тест ленти.'],['Промивка','w','При ръжда или смесени антифризи, преди новата течност.'],['Препарат против течове','w','Само за да се прибереш. Може да запуши радиатора.']]},
+grease:{parts:[['Щифтове и втулки',2000,0]],checks:[['Чист нипел преди гресиране','всеки път'],['Луфт в шарнирите','на 250 ч']],adds:[['Грес с молибден','m','За бавни и силно натоварени щифтове. Не я смесвай с друга грес без проверка.']]}};
+for(const p of P){const x=X[p.id];x.parts=x.parts.map((a,i)=>({id:p.id+'-'+i,name:a[0],every:a[1],last:a[2],qty:1,unit:'бр.'}))}
+const ALL=P.flatMap(p=>[p,...X[p.id].parts]),VER={n:['late','Не е нужна'],w:['soon','При нужда'],m:['ink','По ръководство']};let tab='oil';
+const KEY='oilmap-v2';let S={h:1240,last:Object.fromEntries(ALL.map(p=>[p.id,p.last])),sel:'trans',undo:null};
+try{const o=JSON.parse(localStorage[KEY]);if(o&&ALL.every(p=>o.last[p.id]>=0))S=o}catch{}
 const left=p=>S.last[p.id]+p.every-S.h,cls=p=>left(p)<0?'late':left(p)<=p.every*.15?'soon':'ok';
 const say=p=>{const l=left(p);return l<0?`Просрочено с ${nf(-l)} ч`:l===0?'Смяна сега':`Остават ${nf(l)} ч`};
+const next=p=>[p,...X[p.id].parts].reduce((a,b)=>left(b)<left(a)?b:a);
 let go=()=>{};
 const pins=P.map(p=>{const b=document.createElement('button');b.className='pin';b.innerHTML=`<i></i><em>${p.name}</em>`;b.ariaLabel=p.name;b.onclick=()=>pick(p.id);$('stage').append(b);return b});
-$('list').innerHTML=P.map(p=>`<button class="item" data-i="${p.id}">${p.name}<b></b><span><u></u></span></button>`).join('');
+$('list').innerHTML=P.map(p=>`<button class="item" data-i="${p.id}">${p.name}<b></b><small></small><span><u></u></span></button>`).join('');
 $('list').onclick=e=>{const b=e.target.closest('.item');if(b){pick(b.dataset.i);$('hero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
 function pick(id){S.sel=id;draw();go()}
 function draw(){
@@ -1214,17 +1234,24 @@ function draw(){
  $('name').textContent=p.name;$('state').textContent=say(p);$('state').style.setProperty('--c',`var(--${cls(p)})`);
  $('facts').innerHTML=[['Какво',p.oil],['Колко',nf(p.qty)+' '+p.unit],['На всеки',nf(p.every)+' ч'],['Последно на',nf(S.last[p.id])+' ч'],['Следващо на',nf(S.last[p.id]+p.every)+' ч']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
  $('why').textContent=p.why;$('undo').hidden=!S.undo;
- P.forEach((q,i)=>{const c=`var(--${cls(q)})`,r=$('list').children[i];pins[i].style.setProperty('--c',c);pins[i].setAttribute('aria-pressed',q.id===S.sel);r.style.setProperty('--c',c);r.querySelector('b').textContent=say(q);r.querySelector('u').style.width=Math.max(0,Math.min(100,100-left(q)/q.every*100))+'%'});
- const sum={};for(const q of P){let d=Math.max(left(q),0),n=0;while(d<=250){n++;d+=q.every}if(n)(sum[q.oil]??={n:0,u:q.unit}).n+=n*q.qty}
+ for(const b of $('tabs').children){b.setAttribute('aria-pressed',b.dataset.t===tab)}
+ $('tabs').children[0].textContent=p.id==='grease'?'Грес':p.id==='cool'?'Течност':'Масло';
+ $('tOil').hidden=tab!=='oil';$('tMore').hidden=tab==='oil';
+ $('tMore').innerHTML=tab==='parts'?X[p.id].parts.map(q=>`<div class="r"><div><strong>${q.name}</strong><em style="--c:var(--${cls(q)})">${say(q)}</em></div><button class="quiet" data-p="${q.id}" aria-label="Отбележи смяна: ${q.name}">Смених</button></div>`).join('')+'<h4>Провери</h4>'+X[p.id].checks.map(c=>`<div class="r c"><span>${c[0]}</span><span>${c[1]}</span></div>`).join(''):tab==='adds'?X[p.id].adds.map(a=>`<div class="a"><strong>${a[0]}</strong><em style="--c:var(--${VER[a[1]][0]})">${VER[a[1]][1]}</em><p>${a[2]}</p></div>`).join(''):'';
+ P.forEach((q0,i)=>{const q=next(q0),c=`var(--${cls(q)})`,r=$('list').children[i];pins[i].style.setProperty('--c',c);pins[i].setAttribute('aria-pressed',q0.id===S.sel);r.style.setProperty('--c',c);r.querySelector('b').textContent=say(q);r.querySelector('small').textContent=q===q0?q.oil:q.name;r.querySelector('u').style.width=Math.max(0,Math.min(100,100-left(q)/q.every*100))+'%'});
+ const sum={};for(const q of ALL){const k=q.oil||q.name;let d=Math.max(left(q),0),n=0;while(d<=250){n++;d+=q.every}if(n)(sum[k]??={n:0,u:q.unit}).n+=n*q.qty}
  $('order').innerHTML=Object.entries(sum).map(([k,v])=>`<li>${k}<b>${nf(v.n)} ${v.u}</b></li>`).join('')||'<li>Нищо за следващите 250 часа.</li>';
  try{localStorage[KEY]=JSON.stringify(S)}catch{}
 }
 $('hours').oninput=e=>{S.h=+e.target.value;draw()};
-$('done').onclick=()=>{S.undo={id:S.sel,last:S.last[S.sel]};S.last[S.sel]=S.h;draw()};
-$('undo').onclick=()=>{if(S.undo){S.last[S.undo.id]=S.undo.last;S.sel=S.undo.id;S.undo=null;draw();go()}};
+$('done').onclick=()=>{mark(S.sel)};
+const mark=id=>{S.undo={id,p:S.sel,last:S.last[id]};S.last[id]=S.h;draw()};
+$('tMore').onclick=e=>{const b=e.target.closest('[data-p]');if(b)mark(b.dataset.p)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;draw()}};
+$('undo').onclick=()=>{if(S.undo){S.last[S.undo.id]=S.undo.last;S.sel=S.undo.p;S.undo=null;draw();go()}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 const boot=d=>{if(d&&d.last)S=d;draw()};hot?.ready?hot.ready(boot):boot(hot?.data);
-if(window.qrcode){const q=qrcode(0,'M');q.addData('Traktor 01 - Karta na maslata (demo)');q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
+if(window.qrcode){const q=qrcode(0,'M');q.addData('https://vasillozev.github.io/karta-na-maslata/');q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
 
 try{
 const T=THREE,stage=$('stage'),R=new T.WebGLRenderer({antialias:true,alpha:true});
