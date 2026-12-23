@@ -1,0 +1,22 @@
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0d3239);--ink:light-dark(#17201f,#fbf1d3);--y:#f3c033;--yi:#17201f;--p:light-dark(#0f4c57,#f3c033);--pi:light-dark(#fffaf0,#10282c);--card:light-dark(#fff,#123f47);--l:light-dark(#17201f2e,#fbf1d333);--mark:light-dark(#fbe3a0,#6b5310);--red:light-dark(#b3200f,#ff9a86);--ash:light-dark(#8f8a80,#b5afa2)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Sofia Sans Condensed","Sofia Sans",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(42px,6vw,72px)}h2{font-size:clamp(30px,3.4vw,40px)}h3{font-size:25px}p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}:is(a,button,video,summary):focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.w{max-width:1160px;margin:auto;padding:0 max(4vw,18px)}nav.w{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}nav a{font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}nav .big{font-size:28px}
+.y{background:var(--y);color:var(--yi)}.y :focus-visible{outline-color:var(--yi)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,7vw,110px);align-items:center;padding-top:clamp(20px,4vw,48px);padding-bottom:clamp(40px,6vw,80px)}.hero p{font-size:22px;line-height:1.45;margin-top:20px;max-width:34ch}
+video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#e0ae22}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:12px 24px;border-radius:10px;background:#0f4c57;color:#fffaf0;font-weight:700;text-decoration:none;margin-top:28px}
+.qs{list-style:none;margin:28px 0 0;padding:0;border-top:3px solid var(--ink)}.qs a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 48px;align-items:center;padding:26px 0;border-bottom:1px solid var(--l);text-decoration:none}.qs h3{font-size:clamp(27px,3.2vw,38px)}.qs a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.sec{padding-top:clamp(44px,6vw,84px);padding-bottom:clamp(44px,6vw,84px)}.next{columns:2;column-gap:48px;padding-left:22px;margin:22px 0 0}.next li{break-inside:avoid;margin-bottom:12px}
+article{padding-top:clamp(24px,4vw,52px);padding-bottom:60px}.art{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}article h1{max-width:17ch}
+.meta{font-size:16px;margin-top:16px}.short{background:var(--y);color:var(--yi);border-radius:14px;padding:26px 28px;margin:30px 0 8px;font-size:21px;line-height:1.5}.short b{display:block;font:800 25px/1.1 "Sofia Sans Condensed";margin-bottom:8px}
+.t h2{margin:46px 0 14px}.t p+p{margin-top:16px}.t ul,.t ol{margin:14px 0 0;padding-left:24px}.t li{margin-bottom:10px}.t li::marker{font-weight:700}
+aside{position:sticky;top:24px;display:grid;gap:22px}aside video{max-width:300px}
+figure{margin:26px 0 0}figcaption{font-size:16px;margin-top:10px}.bars{display:grid;gap:14px}.bars div{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:16px;align-items:center;line-height:1.25}.bars i{display:flex;align-items:center;height:42px;min-width:52px;background:var(--p);color:var(--pi);border-radius:4px;font:800 23px/1 "Sofia Sans Condensed";padding-left:12px;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lab{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:20px;line-height:1.35}.lab .big{font-size:34px}.lab hr{border:0;border-top:2px solid var(--ink);margin:10px 0}.lab mark{background:var(--y);color:var(--yi);font-weight:700;padding:1px 6px;border-radius:3px}
+svg text{font:700 17px "Sofia Sans",sans-serif;fill:var(--ink)}
+.src{border-top:3px solid var(--ink);margin-top:52px;padding-top:20px;font-size:17px}.src li{margin-bottom:8px;overflow-wrap:anywhere}.src ul{padding-left:22px;margin:12px 0}
+footer{padding-top:36px;padding-bottom:44px;font-size:17px}footer p{max-width:72ch}footer p+p{margin-top:10px}
+@media(max-width:900px){.hero,.art{grid-template-columns:minmax(0,1fr)}.hero video,aside video{max-width:300px;margin:auto}aside{position:static}.qs a{grid-template-columns:minmax(0,1fr)}.next{columns:1}}
+@media(max-width:520px){.two{grid-template-columns:1fr}body{font-size:18px}.bars div{grid-template-columns:1fr;gap:4px}}
